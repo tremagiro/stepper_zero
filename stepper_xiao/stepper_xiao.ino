@@ -1,27 +1,35 @@
-#include <Stepper.h>
+#include <Seeed_Arduino_FreeRTOS.h>
 
-#define STEPPER_X 0
-#define STEPPER__X 1
-#define STEPPER_Y 2
-#define STEPPER__Y 3
-#define LIMIT_SW 7
+TaskHandle_t Handle_serialTask;
+TaskHandle_t Handle_LEDTask;
 
-#define STEPS 120
-
-boolean isLimited();
-Stepper stepper(STEPS, STEPPER_X, STEPPER__X, STEPPER_Y, STEPPER__Y);
-
-void setup() {
-  stepper.setSpeed(120);
-  pinMode(LIMIT_SW, INPUT_PULLUP);
+void serialThread(void* pvParameters) {
   Serial.begin(115200);
+  while(1){
+    Serial.println("test");
+    delay(1000);
+  }
 }
 
-void loop() {
-  stepper.step(360);
-  delay(1000);
+void ledThread(void* pvParameters) {
+  pinMode(LED_BUILTIN, OUTPUT);
+  while(1){
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(250);
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(250);
+  }
 }
 
-boolean isLimited(){
-  return !digitalRead(LIMIT_SW);
+void setup(){
+  xTaskCreate(serialThread, "Serial Task", 256, NULL, tskIDLE_PRIORITY + 1, &Handle_serialTask); 
+  xTaskCreate(ledThread, "LED Task", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_LEDTask);
+
+  vTaskStartScheduler();
+
+  while(1){};
+}
+
+void loop(){
+
 }
