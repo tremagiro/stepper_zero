@@ -11,14 +11,13 @@ SemaphoreHandle_t resetMutex = NULL;
 
 void sendReceiveinfoTask(void* pvParameters) {
   // Serial.begin(115200);
-  // while(1){
-  //   if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
-  //     Serial.println(reset);
-  //     xSemaphoreGive(resetMutex);
-  //   }
-  //   Serial.println("test");
-  //   delay(1000);
-  // }
+  while(1){
+    if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
+      Serial.println(reset);
+      xSemaphoreGive(resetMutex);
+    }
+    delay(1000);
+  }
 }
 
 //リセットピン検出タスク
@@ -44,10 +43,12 @@ void stepperTask(void* pvParameters) {
 }
 
 void setup(){
+
+  Serial.begin(115200);
   resetMutex = xSemaphoreCreateMutex();
   xSemaphoreGive(resetMutex);
 
-  xTaskCreate(sendReceiveinfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 1, &Handle_sendReceiveinfo); 
+  xTaskCreate(sendReceiveinfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
   xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
 
   vTaskStartScheduler();
