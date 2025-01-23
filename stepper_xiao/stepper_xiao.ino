@@ -5,7 +5,12 @@ AvatarTranstexhter_wire_core myAvatar = AvatarTranstexhter_wire_core(&Wire, STEP
 void receive(int howByte);
 void request();
 
-#define RESET_PIN 7
+//ピン番号の設定
+#define RESET_PIN 7 //リセットピン
+#define STEPPER_X 0//X相
+#define STEPPER_Y 2//Y相
+#define STEPPER__X 1//_X相
+#define STEPPER__Y 3//_Y相
 
 TaskHandle_t Handle_sendReceiveinfo;
 TaskHandle_t Handle_isReset;
@@ -56,7 +61,24 @@ void isResetTask(void* pvParameters) {
   }
 }
 
+//ステッピング稼働タスク
 void stepperTask(void* pvParameters) {
+  //2相励磁のパルスパターン
+  bool pulseUnipolar[4][4] ={
+    //x,y,_x,_y
+    {1, 1, 0, 0},
+    {0, 1, 1, 0},
+    {0, 0, 1, 1},
+    {1, 0, 0, 1}
+  };
+  //ステッピングモーターピン出力設定
+  pinMode(STEPPER_X, OUTPUT);
+  pinMode(STEPPER_Y, OUTPUT);
+  pinMode(STEPPER__X, OUTPUT);
+  pinMode(STEPPER__Y, OUTPUT);
+  while(1){
+    goalStep
+  }
 }
 
 void setup(){
@@ -69,8 +91,9 @@ void setup(){
   xSemaphoreGive(speedMutex);
   xSemaphoreGive(stepMutex);
 
-  xTaskCreate(sendReceiveinfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
-  xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
+  // xTaskCreate(sendReceiveinfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
+  // xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
+  xTaskCreate(stepperTask, "stepper", 256, NULL, tskIDLE_PRIORITY + 1, &Handle_stepper);
 
   vTaskStartScheduler();
 
