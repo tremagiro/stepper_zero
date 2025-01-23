@@ -20,8 +20,10 @@ bool reset = false;
 SemaphoreHandle_t resetMutex = NULL;
 long speed;
 SemaphoreHandle_t speedMutex = NULL;
-long step;
-SemaphoreHandle_t stepMutex = NULL;
+long goalStep;
+SemaphoreHandle_t goalStepMutex = NULL;
+long nowStep;
+SemaphoreHandle_t nowStepMutex = NULL;
 long sentValue;
 
 //通信タスク
@@ -29,17 +31,17 @@ void sendReceiveinfoTask(void* pvParameters) {
   myAvatar.init();
   Wire.onReceive(receive);
   Wire.onRequest(request);
-  while(1){
-    if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
-      Serial.println(reset);
-      Serial.print("speed:");
-      Serial.println(speed);
-      Serial.print("step:");
-      Serial.println(step);
-      xSemaphoreGive(resetMutex);
-    }
-    delay(1000);
-  }
+  // while(1){
+  //   if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
+  //     // Serial.println(reset);
+  //     // Serial.print("speed:");
+  //     // Serial.println(speed);
+  //     // Serial.print("step:");
+  //     // Serial.println(step);
+  //     xSemaphoreGive(resetMutex);
+  //   }
+  //   delay(1000);
+  // }
 }
 
 //リセットピン検出タスク
@@ -86,10 +88,12 @@ void setup(){
   Serial.begin(115200);
   resetMutex = xSemaphoreCreateMutex();
   speedMutex = xSemaphoreCreateMutex();
-  stepMutex = xSemaphoreCreateMutex();
+  goalStepMutex = xSemaphoreCreateMutex();
+  nowStepMutex = xSemaphoreCreateMutex();
   xSemaphoreGive(resetMutex);
   xSemaphoreGive(speedMutex);
-  xSemaphoreGive(stepMutex);
+  xSemaphoreGive(goalStepMutex);
+  xSemaphoreGive(nowStepMutex);
 
   // xTaskCreate(sendReceiveinfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
   // xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
@@ -111,14 +115,20 @@ void receive(int howByte){
       xSemaphoreGive(speedMutex);
     }
   }else if(cmd.equals(SET_STEPPER_STEP)){
-    if(xSemaphoreTake(stepMutex, portMAX_DELAY) == pdTRUE){
-      step = value;
-      xSemaphoreGive(stepMutex);
+    if(xSemaphoreTake(goalStepMutex, portMAX_DELAY) == pdTRUE){
+      goalStep = value;
+      xSemaphoreGive(goalStepMutex);
     }
   }else if(cmd.equals(GET_STEPPER_SPEED)){
-    sentValue = speed;
+    if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
+      sentValue = speed;
+      xSemaphoreGive(speedMutex);
+    }
   }else if(cmd.equals(GET_STEPPER_STEP)){
-    sentValue = step;
+    if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
+      sentValue = nowStep;
+      xSemaphoreGive(nowStepMutex);
+    }
   }
 }
 
