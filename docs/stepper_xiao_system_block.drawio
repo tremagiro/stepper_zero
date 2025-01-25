@@ -1,77 +1,86 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.0.4 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36" version="26.0.4" pages="2">
   <diagram name="タスクブロック図" id="nXbvCRNdmiG6jRXEfMPn">
-    <mxGraphModel dx="1195" dy="697" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="989" dy="577" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="QT0O153oD9fB1YQTPlYa-2" value="Seeduino xiao" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-2" value="Seeduino xiao" style="swimlane;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="190" y="170" width="620" height="300" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-29" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QyKcrLrXeMqDSyMMpfcy-1" value="優先度2" style="rounded=0;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+          <mxGeometry x="10" y="112.5" width="470" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-29" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="510" y="42.5" width="100" height="240" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-13" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-13" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="10" y="227.5" width="470" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-10" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
-          <mxGeometry x="10" y="102.5" width="470" height="50" as="geometry" />
+        <mxCell id="QT0O153oD9fB1YQTPlYa-10" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
+          <mxGeometry x="10" y="62.5" width="470" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-1" target="QT0O153oD9fB1YQTPlYa-3">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-1" target="QT0O153oD9fB1YQTPlYa-18">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-1" value="データ送受信" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
-          <mxGeometry x="90" y="112.5" width="180" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-7" target="QT0O153oD9fB1YQTPlYa-4">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-7" target="QT0O153oD9fB1YQTPlYa-21">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-1" target="QT0O153oD9fB1YQTPlYa-3" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="370" y="162.5" />
-              <mxPoint x="395" y="162.5" />
+              <mxPoint x="180" y="53" />
+              <mxPoint x="490" y="53" />
+              <mxPoint x="490" y="88" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-7" value="リセットピン監視" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
-          <mxGeometry x="280" y="112.5" width="180" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-8" target="QT0O153oD9fB1YQTPlYa-9">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-1" target="QT0O153oD9fB1YQTPlYa-18" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-8" value="ステッピングモーター駆動" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-1" value="データ送受信" style="rounded=0;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
+          <mxGeometry x="90" y="72.5" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-7" target="QT0O153oD9fB1YQTPlYa-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-7" target="QT0O153oD9fB1YQTPlYa-21" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="170" />
+              <mxPoint x="395" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-7" value="リセットピン監視" style="rounded=0;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
+          <mxGeometry x="290" y="122.5" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-8" target="QT0O153oD9fB1YQTPlYa-9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-8" value="ステッピングモーター駆動" style="rounded=0;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="90" y="247.5" width="370" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-4" value="入力ピン" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-4" value="入力ピン" style="rounded=1;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="525" y="122.5" width="70" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-9" value="Stepperピン" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-9" value="Stepperピン" style="rounded=1;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="525" y="242.5" width="70" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-12" value="優先度1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
-          <mxGeometry x="10" y="112.5" width="70" height="30" as="geometry" />
+        <mxCell id="QT0O153oD9fB1YQTPlYa-12" value="優先度3" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
+          <mxGeometry y="72.5" width="70" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-14" value="優先度2" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
-          <mxGeometry x="10" y="242.5" width="70" height="30" as="geometry" />
+        <mxCell id="QT0O153oD9fB1YQTPlYa-14" value="優先度1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
+          <mxGeometry y="242.5" width="70" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-3" value="I2C" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-3" value="I2C" style="rounded=1;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="525" y="72.5" width="70" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-18" target="QT0O153oD9fB1YQTPlYa-8">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-18" target="QT0O153oD9fB1YQTPlYa-8" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="255" y="222.5" />
-              <mxPoint x="182" y="222.5" />
+              <mxPoint x="255" y="220" />
+              <mxPoint x="183" y="220" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-18" value="目標のステップ数" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-18" value="目標のステップ数" style="rounded=1;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="200" y="172.5" width="110" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-19" target="QT0O153oD9fB1YQTPlYa-1">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-19" target="QT0O153oD9fB1YQTPlYa-1" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="115" y="162.5" />
@@ -79,31 +88,36 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-19" value="現在のステップ数" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-19" value="現在のステップ数" style="rounded=1;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="60" y="172.5" width="110" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-21" target="QT0O153oD9fB1YQTPlYa-8">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-21" value="リセットスイッチの状態" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
-          <mxGeometry x="340" y="172.5" width="110" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.11;entryY=0.057;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-19" target="QT0O153oD9fB1YQTPlYa-8">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-21" target="QT0O153oD9fB1YQTPlYa-8" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="115" y="212.5" />
-              <mxPoint x="131" y="212.5" />
+              <mxPoint x="395" y="220" />
+              <mxPoint x="368" y="220" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="QT0O153oD9fB1YQTPlYa-30" value="資源" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="QT0O153oD9fB1YQTPlYa-2">
+        <mxCell id="QT0O153oD9fB1YQTPlYa-21" value="リセットスイッチの状態" style="rounded=1;whiteSpace=wrap;html=1;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
+          <mxGeometry x="340" y="180" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.11;entryY=0.057;entryDx=0;entryDy=0;entryPerimeter=0;" parent="QT0O153oD9fB1YQTPlYa-2" source="QT0O153oD9fB1YQTPlYa-19" target="QT0O153oD9fB1YQTPlYa-8" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="115" y="220" />
+              <mxPoint x="131" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QT0O153oD9fB1YQTPlYa-30" value="資源" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="QT0O153oD9fB1YQTPlYa-2" vertex="1">
           <mxGeometry x="535" y="42.5" width="50" height="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="iN7_ziH-DxvPyrbuGaQK" name="フローチャート">
-    <mxGraphModel dx="5607" dy="2787" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="4014" dy="1858" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -408,7 +422,7 @@
         <mxCell id="G661MMfRSDNc8hasMel3-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="b7YIQ2q79fEX9jwv2nm9-10" target="b7YIQ2q79fEX9jwv2nm9-97" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="b7YIQ2q79fEX9jwv2nm9-10" value="&lt;font style=&quot;color: rgb(0, 151, 157);&quot;&gt;boolean&lt;/font&gt;&amp;nbsp;resetの&lt;div&gt;ミューテックスを取得する&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+        <mxCell id="b7YIQ2q79fEX9jwv2nm9-10" value="&lt;font style=&quot;color: rgb(0, 151, 157);&quot;&gt;bool&lt;/font&gt;&amp;nbsp;resetの&lt;div&gt;ミューテックスを取得する&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="510.14" y="445" width="219.72" height="70" as="geometry" />
         </mxCell>
         <mxCell id="b7YIQ2q79fEX9jwv2nm9-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="b7YIQ2q79fEX9jwv2nm9-25" target="b7YIQ2q79fEX9jwv2nm9-27" edge="1">
