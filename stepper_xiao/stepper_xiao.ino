@@ -94,9 +94,13 @@ void stepperTask(void* pvParameters) {
   while(1){
     localGoalStep = 100 * (360.0 / STEP); //100回転
     if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
-      localNowStep = nowStep;
+      localNowStep = nowStep;//100 * (360.0 / STEP);//nowStep;
       xSemaphoreGive(nowStepMutex);
     }
+    Serial.print("localGoalStep:");
+    Serial.println(localGoalStep);
+    Serial.print("localNowStep:");
+    Serial.println(localNowStep);
     if(localGoalStep != nowStep){
       if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
         long localSpeed = speed;
@@ -107,7 +111,7 @@ void stepperTask(void* pvParameters) {
         // Serial.println(delayMicroSpeed);
       }
     }
-    while(localGoalStep != nowStep){
+    while(localGoalStep != localNowStep){
       startStepTime = micros();
       if((localGoalStep - localNowStep) > 0){
         localNowStep++;
@@ -116,14 +120,15 @@ void stepperTask(void* pvParameters) {
       }
       Serial.print("localNowStep:");
       Serial.println(localNowStep);
-      digitalWrite(STEPPER_X, pulseUnipolar[localNowStep % 8][0]);
-      digitalWrite(STEPPER_Y, pulseUnipolar[localNowStep % 8][1]);
-      digitalWrite(STEPPER__X, pulseUnipolar[localNowStep % 8][2]);
-      digitalWrite(STEPPER__Y, pulseUnipolar[localNowStep % 8][3]);
-      Serial.print(pulseUnipolar[localNowStep % 4][0]);
-      Serial.print(pulseUnipolar[localNowStep % 4][1]);
-      Serial.print(pulseUnipolar[localNowStep % 4][2]);
-      Serial.println(pulseUnipolar[localNowStep % 4][3]);
+      //localNowStepが正の値
+      digitalWrite(STEPPER_X, pulseUnipolar[abs(localNowStep) % 8][0]);
+      digitalWrite(STEPPER_Y, pulseUnipolar[abs(localNowStep) % 8][1]);
+      digitalWrite(STEPPER__X, pulseUnipolar[abs(localNowStep) % 8][2]);
+      digitalWrite(STEPPER__Y, pulseUnipolar[abs(localNowStep) % 8][3]);
+      Serial.print(pulseUnipolar[abs(localNowStep) % 8][0]);
+      Serial.print(pulseUnipolar[abs(localNowStep) % 8][1]);
+      Serial.print(pulseUnipolar[abs(localNowStep) % 8][2]);
+      Serial.println(pulseUnipolar[abs(localNowStep) % 8][3]);
       while ((micros() - startStepTime) < delayMicroSpeed){ //次のステップへ移行するまで待機
         // Serial.print("time:");
         // Serial.println(micros() - startStepTime);
