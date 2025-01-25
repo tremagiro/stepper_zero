@@ -8,9 +8,12 @@ void request();
 //ピン番号の設定
 #define RESET_PIN 7 //リセットピン
 #define STEPPER_X 0//X相
-#define STEPPER_Y 2//Y相
-#define STEPPER__X 1//_X相
+#define STEPPER__X 1//Y相
+#define STEPPER_Y 2//_X相
 #define STEPPER__Y 3//_Y相
+
+//ステッピングモーターの設定
+const float STEP = 1.5; //1ステップ=3°(SPG27-1101・SPG27-1601)
 
 TaskHandle_t Handle_sendReceiveinfo;
 TaskHandle_t Handle_isReset;
@@ -66,11 +69,15 @@ void isResetTask(void* pvParameters) {
 //ステッピング稼働タスク
 void stepperTask(void* pvParameters) {
   //2相励磁のパルスパターン
-  bool pulseUnipolar[4][4] ={
+  bool pulseUnipolar[8][4] ={
     //x,y,_x,_y
+    {1, 0, 0, 0},
     {1, 1, 0, 0},
+    {0, 1, 0, 0},
     {0, 1, 1, 0},
+    {0, 0, 1, 0},
     {0, 0, 1, 1},
+    {0, 0, 0, 1},
     {1, 0, 0, 1}
   };
   //ステッピングモーターピン出力設定
@@ -78,8 +85,50 @@ void stepperTask(void* pvParameters) {
   pinMode(STEPPER_Y, OUTPUT);
   pinMode(STEPPER__X, OUTPUT);
   pinMode(STEPPER__Y, OUTPUT);
+  unsigned long startStepTime;
+  long localGoalStep = 0;
+  long localNowStep = 0;
+  long delayMicroSpeed = 0;
+  // delay(5000);
+  // Serial.println("task start");
   while(1){
-    goalStep
+    localGoalStep = 100 * (360.0 / STEP); //100回転
+    if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
+      localNowStep = nowStep;
+      xSemaphoreGive(nowStepMutex);
+    }
+    if(localGoalStep != nowStep){
+      if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
+        long localSpeed = speed;
+        xSemaphoreGive(speedMutex);
+        //1ステップあたりの待機時間を算出[μs]
+        delayMicroSpeed = ((60 * pow(10, 6)) / localSpeed) / (360.0 / STEP);
+        // Serial.print("delayMicroSpeed:");
+        // Serial.println(delayMicroSpeed);
+      }
+    }
+    while(localGoalStep != nowStep){
+      startStepTime = micros();
+      if((localGoalStep - localNowStep) > 0){
+        localNowStep++;
+      }else{
+        localNowStep--;
+      }
+      Serial.print("localNowStep:");
+      Serial.println(localNowStep);
+      digitalWrite(STEPPER_X, pulseUnipolar[localNowStep % 8][0]);
+      digitalWrite(STEPPER_Y, pulseUnipolar[localNowStep % 8][1]);
+      digitalWrite(STEPPER__X, pulseUnipolar[localNowStep % 8][2]);
+      digitalWrite(STEPPER__Y, pulseUnipolar[localNowStep % 8][3]);
+      Serial.print(pulseUnipolar[localNowStep % 4][0]);
+      Serial.print(pulseUnipolar[localNowStep % 4][1]);
+      Serial.print(pulseUnipolar[localNowStep % 4][2]);
+      Serial.println(pulseUnipolar[localNowStep % 4][3]);
+      while ((micros() - startStepTime) < delayMicroSpeed){ //次のステップへ移行するまで待機
+        // Serial.print("time:");
+        // Serial.println(micros() - startStepTime);
+      }
+    }
   }
 }
 
@@ -97,6 +146,7 @@ void setup(){
 
   // xTaskCreate(sendReceiveinfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
   // xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
+  speed = 260; //単体タスク稼働用 //最高速度
   xTaskCreate(stepperTask, "stepper", 256, NULL, tskIDLE_PRIORITY + 1, &Handle_stepper);
 
   vTaskStartScheduler();
