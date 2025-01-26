@@ -4,6 +4,7 @@
 AvatarTranstexhter_wire_core myAvatar = AvatarTranstexhter_wire_core(&Wire, STEPPER_MODULE);
 void receive(int howByte);
 void request();
+bool whenReset();
 
 //ピン番号の設定
 #define RESET_PIN 7 //リセットピン
@@ -68,7 +69,7 @@ void isResetTask(void* pvParameters) {
 
 //ステッピング稼働タスク
 void stepperTask(void* pvParameters) {
-  //2相励磁のパルスパターン
+  //1-2相励磁のパルスパターン
   bool pulseUnipolar[8][4] ={
     //x,y,_x,_y
     {1, 0, 0, 0},
@@ -92,16 +93,25 @@ void stepperTask(void* pvParameters) {
   // delay(5000);
   // Serial.println("task start");
   while(1){
-    localGoalStep = 100 * (360.0 / STEP); //100回転
+    //goalStepの値を取得する
+    if(xSemaphoreTake(goalStepMutex, portMAX_DELAY) == pdTRUE){
+      localGoalStep = goalStep;
+      if(localGoalStep < 0){ //0未満は0で設定する
+        localGoalStep = 0
+        goalStep = localGoalStep;
+      }
+      xSemaphoreGive(goalStepMutex);
+    }
+    //nowStepの値を取得する
     if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
-      localNowStep = nowStep;//100 * (360.0 / STEP);//nowStep;
+      localNowStep = nowStep;
       xSemaphoreGive(nowStepMutex);
     }
     Serial.print("localGoalStep:");
     Serial.println(localGoalStep);
     Serial.print("localNowStep:");
     Serial.println(localNowStep);
-    if(localGoalStep != nowStep){
+    if(localGoalStep != localNowStep){
       if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
         long localSpeed = speed;
         xSemaphoreGive(speedMutex);
@@ -159,6 +169,7 @@ void setup(){
   while(1){};
 }
 
+//I2C受信時の処理
 void receive(int howByte){
   String cmd;
   long value;
@@ -187,8 +198,28 @@ void receive(int howByte){
   }
 }
 
+//I2C送信時処理
 void request(){
   myAvatar.sentInfoStpper(sentValue);
+}
+
+//リセット検出時の処理
+bool whenReset(){
+  bool localReset;
+  if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
+    localReset = reset;
+    xSemaphoreGive(resetMutex);
+  }
+  if(localReset == false){
+    return true;
+  }else{
+    long localNowStep = 0;
+    if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
+      nowStep = localNowStep;
+      xSemaphoreGive(nowStepMutex);
+    }
+    return false;
+  }
 }
 
 void loop(){
