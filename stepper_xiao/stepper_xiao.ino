@@ -111,15 +111,13 @@ void stepperTask(void* pvParameters) {
     Serial.println(localGoalStep);
     Serial.print("localNowStep:");
     Serial.println(localNowStep);
-    if(localGoalStep != localNowStep){
-      if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
-        long localSpeed = speed;
-        xSemaphoreGive(speedMutex);
-        //1ステップあたりの待機時間を算出[μs]
-        delayMicroSpeed = ((60 * pow(10, 6)) / localSpeed) / (360.0 / STEP);
-        // Serial.print("delayMicroSpeed:");
-        // Serial.println(delayMicroSpeed);
-      }
+    if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
+      long localSpeed = speed;
+      xSemaphoreGive(speedMutex);
+      //1ステップあたりの待機時間を算出[μs]
+      delayMicroSpeed = ((60 * pow(10, 6)) / localSpeed) / (360.0 / STEP);
+      // Serial.print("delayMicroSpeed:");
+      // Serial.println(delayMicroSpeed);
     }
     while(localGoalStep != localNowStep){
       startStepTime = micros();
