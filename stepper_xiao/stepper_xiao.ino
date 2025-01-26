@@ -4,7 +4,7 @@
 AvatarTranstexhter_wire_core myAvatar = AvatarTranstexhter_wire_core(&Wire, STEPPER_MODULE);
 void receive(int howByte);
 void request();
-bool whenReset(long* pointNowStep);
+bool whenReset(long* pointNowStep, long* pointGoalStep);
 
 //ピン番号の設定
 #define RESET_PIN 7 //リセットピン
@@ -22,7 +22,7 @@ TaskHandle_t Handle_stepper;
 
 bool reset = false;
 SemaphoreHandle_t resetMutex = NULL;
-long speed;
+long speed = 260; //単体タスク稼働用 //最高速度;
 SemaphoreHandle_t speedMutex = NULL;
 long goalStep;
 SemaphoreHandle_t goalStepMutex = NULL;
@@ -40,22 +40,13 @@ void sendReceiveInfoTask(void* pvParameters) {
     static long localGoalStep;
     static long localNowStep;
     static long localSpeed;
-    if(xSemaphoreTake(speedMutex, 100) == pdTRUE){
-      if(xSemaphoreTake(goalStepMutex, 100) == pdTRUE){
-        if(xSemaphoreTake(nowStepMutex, 100) == pdTRUE){
-          Serial.print("speed:");
-          Serial.println(speed);
-          Serial.print("goalStep:");
-          Serial.println(goalStep);
-          Serial.print("nowStep:");
-          Serial.println(nowStep);
-          xSemaphoreGive(nowStepMutex);
-        }
-        xSemaphoreGive(goalStepMutex);
-      }
-      xSemaphoreGive(speedMutex);
-    }
-    delay(1000);
+    // Serial.print("speed:");
+    // Serial.println(speed);
+    // Serial.print("goalStep:");
+    // Serial.println(goalStep);
+    // Serial.print("nowStep:");
+    // Serial.println(nowStep);
+    delay(100);
   }
 }
 
@@ -124,7 +115,7 @@ void stepperTask(void* pvParameters) {
       delayMicroSpeed = ((60 * pow(10, 6)) / localSpeed) / (360.0 / STEP);
     }
     while(localGoalStep != localNowStep){
-      if(whenReset(&localNowStep) == true){
+      if(whenReset(&localNowStep, &localGoalStep) == true){
         startStepTime = micros();
         if((localGoalStep - localNowStep) > 0){
           localNowStep++;
@@ -142,7 +133,7 @@ void stepperTask(void* pvParameters) {
         // Serial.print(pulseUnipolar[abs(localNowStep) % 8][1]);
         // Serial.print(pulseUnipolar[abs(localNowStep) % 8][2]);
         // Serial.println(pulseUnipolar[abs(localNowStep) % 8][3]);
-        if(whenReset(&localNowStep) == true){
+        if(whenReset(&localNowStep, &localGoalStep) == true){
           bool changedNowStep = false;
           while(changedNowStep == false && (micros() - startStepTime) < delayMicroSpeed){
             if(xSemaphoreTake(nowStepMutex, 10) == pdTRUE){
@@ -165,6 +156,11 @@ void stepperTask(void* pvParameters) {
       nowStep = localNowStep;
       xSemaphoreGive(nowStepMutex);
     }
+    if(xSemaphoreTake(goalStepMutex, portMAX_DELAY) == pdTRUE){
+      goalStep = localGoalStep;
+      xSemaphoreGive(goalStepMutex);
+    }
+    delay(100);
   }
 }
 
@@ -182,7 +178,6 @@ void setup(){
 
   xTaskCreate(sendReceiveInfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
   xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
-  speed = 260; //単体タスク稼働用 //最高速度
   xTaskCreate(stepperTask, "stepper", 256, NULL, tskIDLE_PRIORITY + 1, &Handle_stepper);
 
   vTaskStartScheduler();
@@ -225,7 +220,7 @@ void request(){
 }
 
 //リセット検出時の処理
-bool whenReset(long* pointNowStep){
+bool whenReset(long* pointNowStep, long* pointGoalStep){
   bool localReset;
   if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
     localReset = reset;
@@ -239,6 +234,7 @@ bool whenReset(long* pointNowStep){
     return true;
   }else{
     *pointNowStep = 0;
+    *pointGoalStep = 0;
     return false;
   }
 }
