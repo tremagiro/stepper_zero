@@ -37,16 +37,25 @@ void sendReceiveInfoTask(void* pvParameters) {
   Wire.onRequest(request);
   Serial.println("sendReceiveInfoTask");
   while(1){
-    if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
-      // Serial.println(reset);
-      // Serial.print("speed:");
-      // Serial.println(speed);
-      // Serial.print("step:");
-      // Serial.println(step);
-      xSemaphoreGive(resetMutex);
+    static long localGoalStep;
+    static long localNowStep;
+    static long localSpeed;
+    if(xSemaphoreTake(speedMutex, 100) == pdTRUE){
+      if(xSemaphoreTake(goalStepMutex, 100) == pdTRUE){
+        if(xSemaphoreTake(nowStepMutex, 100) == pdTRUE){
+          Serial.print("speed:");
+          Serial.println(speed);
+          Serial.print("goalStep:");
+          Serial.println(goalStep);
+          Serial.print("nowStep:");
+          Serial.println(nowStep);
+          xSemaphoreGive(nowStepMutex);
+        }
+        xSemaphoreGive(goalStepMutex);
+      }
+      xSemaphoreGive(speedMutex);
     }
-    Serial.println("送受信タスク");
-    delay(100);
+    delay(1000);
   }
 }
 
@@ -91,36 +100,28 @@ void stepperTask(void* pvParameters) {
   pinMode(STEPPER__Y, OUTPUT);
   unsigned long startStepTime;
   long localGoalStep = 0;
-  long localNowStep = (360 / 1.5) * 100;//0;
+  long localNowStep = 0;
   long delayMicroSpeed = 0;
-  // delay(5000);
-  // Serial.println("task start");
   while(1){
     // //goalStepの値を取得する
-    // if(xSemaphoreTake(goalStepMutex, portMAX_DELAY) == pdTRUE){
-    //   localGoalStep = goalStep;
-    //   if(localGoalStep < 0){ //0未満は0で設定する
-    //     localGoalStep = 0;
-    //     goalStep = localGoalStep;
-    //   }
-    //   xSemaphoreGive(goalStepMutex);
-    // }
-    // //nowStepの値を取得する
-    // if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
-    //   localNowStep = nowStep;
-    //   xSemaphoreGive(nowStepMutex);
-    // }
-    // Serial.print("localGoalStep:");
-    // Serial.println(localGoalStep);
-    // Serial.print("localNowStep:");
-    // Serial.println(localNowStep);
+    if(xSemaphoreTake(goalStepMutex, portMAX_DELAY) == pdTRUE){
+      localGoalStep = goalStep;
+      if(localGoalStep < 0){ //0未満は0で設定する
+        localGoalStep = 0;
+        goalStep = localGoalStep;
+      }
+      xSemaphoreGive(goalStepMutex);
+    }
+    //nowStepの値を取得する
+    if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
+      localNowStep = nowStep;
+      xSemaphoreGive(nowStepMutex);
+    }
     if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
       long localSpeed = speed;
       xSemaphoreGive(speedMutex);
       //1ステップあたりの待機時間を算出[μs]
       delayMicroSpeed = ((60 * pow(10, 6)) / localSpeed) / (360.0 / STEP);
-      // Serial.print("delayMicroSpeed:");
-      // Serial.println(delayMicroSpeed);
     }
     while(localGoalStep != localNowStep){
       if(whenReset(&localNowStep) == true){
@@ -159,6 +160,11 @@ void stepperTask(void* pvParameters) {
     digitalWrite(STEPPER_Y, LOW);
     digitalWrite(STEPPER__X, LOW);
     digitalWrite(STEPPER__Y, LOW);
+    //nowStep上書き
+    if(xSemaphoreTake(nowStepMutex, portMAX_DELAY) == pdTRUE){
+      nowStep = localNowStep;
+      xSemaphoreGive(nowStepMutex);
+    }
   }
 }
 
@@ -176,7 +182,7 @@ void setup(){
 
   xTaskCreate(sendReceiveInfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
   xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
-  speed = 200; //単体タスク稼働用 //最高速度
+  speed = 260; //単体タスク稼働用 //最高速度
   xTaskCreate(stepperTask, "stepper", 256, NULL, tskIDLE_PRIORITY + 1, &Handle_stepper);
 
   vTaskStartScheduler();
