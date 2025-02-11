@@ -1,10 +1,13 @@
 #include <Seeed_Arduino_FreeRTOS.h>
 #include <AvatarTranstexhter_wire_core.h>
+#include <FlashAsEEPROM.h>
 
 AvatarTranstexhter_wire_core myAvatar = AvatarTranstexhter_wire_core(&Wire, STEPPER_MODULE);
 void receive(int howByte);
 void request();
 bool whenReset(long* pointNowStep, long* pointGoalStep);
+void longWriteEEPROM(long value, int startAddress);
+long longReadEEPROM(int startAddress);
 
 //ピン番号の設定
 #define RESET_PIN 7 //リセットピン
@@ -12,6 +15,10 @@ bool whenReset(long* pointNowStep, long* pointGoalStep);
 #define STEPPER__X 1//Y相
 #define STEPPER_Y 2//_X相
 #define STEPPER__Y 3//_Y相
+//EEPROMの保存先アドレス
+#define SPEED_ADDRESS 0
+#define GOALSTEP_ADDRESS 1
+#define NOWSTEP_ADDRESS (GOALSTEP_ADDRESS + sizeof(long)) + 1
 
 //ステッピングモーターの設定
 const float STEP = 1.5; //1ステップ=3°(SPG27-1101・SPG27-1601)
@@ -156,17 +163,27 @@ void stepperTask(void* pvParameters) {
       nowStep = localNowStep;
       xSemaphoreGive(nowStepMutex);
     }
+    //goalStep上書き
     if(xSemaphoreTake(goalStepMutex, portMAX_DELAY) == pdTRUE){
       goalStep = localGoalStep;
       xSemaphoreGive(goalStepMutex);
     }
+    longWriteEEPROM(localNowStep, NOWSTEP_ADDRESS);
+    EEPROM.commit();
     delay(100);
   }
 }
 
 void setup(){
-
+  //シリアル通信の初期化
   Serial.begin(115200);
+  //設定していた保存の読み込み
+  if(EEPROM.isValid()){
+    speed = EEPROM.read(SPEED_ADDRESS);
+    goalStep = longReadEEPROM(GOALSTEP_ADDRESS);
+    nowStep = longReadEEPROM(NOWSTEP_ADDRESS);
+  }
+  //ミューテックスの初期化
   resetMutex = xSemaphoreCreateMutex();
   speedMutex = xSemaphoreCreateMutex();
   goalStepMutex = xSemaphoreCreateMutex();
@@ -175,14 +192,13 @@ void setup(){
   xSemaphoreGive(speedMutex);
   xSemaphoreGive(goalStepMutex);
   xSemaphoreGive(nowStepMutex);
-
+  //タスク生成
   xTaskCreate(sendReceiveInfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
   xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
-  xTaskCreate(stepperTask, "stepper", 256, NULL, tskIDLE_PRIORITY + 1, &Handle_stepper);
-
+  xTaskCreate(stepperTask, "stepper", 512, NULL, tskIDLE_PRIORITY + 1, &Handle_stepper);
+  //タスク実行
   vTaskStartScheduler();
 
-  while(1){};
 }
 
 //I2C受信時の処理
@@ -194,11 +210,13 @@ void receive(int howByte){
   if(cmd.equals(SET_STEPPER_SPEED)){
     if(xSemaphoreTake(speedMutex, portMAX_DELAY) == pdTRUE){
       speed = value;
+      EEPROM.write(SPEED_ADDRESS, speed);
       xSemaphoreGive(speedMutex);
     }
   }else if(cmd.equals(SET_STEPPER_STEP)){
     if(xSemaphoreTake(goalStepMutex, portMAX_DELAY) == pdTRUE){
       goalStep = value;
+      longWriteEEPROM(goalStep, GOALSTEP_ADDRESS);
       xSemaphoreGive(goalStepMutex);
     }
   }else if(cmd.equals(GET_STEPPER_SPEED)){
@@ -212,6 +230,7 @@ void receive(int howByte){
       xSemaphoreGive(nowStepMutex);
     }
   }
+  EEPROM.commit();
 }
 
 //I2C送信時処理
@@ -237,6 +256,24 @@ bool whenReset(long* pointNowStep, long* pointGoalStep){
     *pointGoalStep = 0;
     return false;
   }
+}
+
+void longWriteEEPROM(long value, int startAddress){
+  byte writeValues[sizeof(long)];
+  memcpy(writeValues, &value, sizeof(long));
+  for(int i =0;i<sizeof(long);i++){
+    EEPROM.write(startAddress + i, writeValues[i]);
+  }
+}
+
+long longReadEEPROM(int startAddress){
+  long value;
+  byte originalValue[sizeof(long)];
+  for(int i =0;i<sizeof(long);i++){
+    originalValue[i] = EEPROM.read(startAddress + i);
+  }
+  memcpy(&value, originalValue, sizeof(long));
+  return value;
 }
 
 void loop(){
