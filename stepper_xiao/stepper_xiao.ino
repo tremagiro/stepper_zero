@@ -5,7 +5,7 @@
 AvatarTranstexhter_wire_core myAvatar = AvatarTranstexhter_wire_core(&Wire, STEPPER_MODULE);
 void receive(int howByte);
 void request();
-bool whenReset(long* pointNowStep, long* pointGoalStep);
+bool whenReset(long* pointNowStep, long* pointGoalStep, bool enable);
 void longWriteEEPROM(long value, int startAddress);
 long longReadEEPROM(int startAddress);
 
@@ -47,13 +47,25 @@ void sendReceiveInfoTask(void* pvParameters) {
     static long localGoalStep;
     static long localNowStep;
     static long localSpeed;
-    // Serial.print("speed:");
-    // Serial.println(speed);
-    // Serial.print("goalStep:");
-    // Serial.println(goalStep);
-    // Serial.print("nowStep:");
-    // Serial.println(nowStep);
-    delay(100);
+    if(xSemaphoreTake(goalStepMutex, pdMS_TO_TICKS(10)) == pdTRUE){
+      if(xSemaphoreTake(nowStepMutex, pdMS_TO_TICKS(10)) == pdTRUE){
+        if(xSemaphoreTake(speedMutex, pdMS_TO_TICKS(10)) == pdTRUE){
+          localGoalStep = goalStep;
+          localNowStep = nowStep;
+          localSpeed = speed;
+          xSemaphoreGive(speedMutex);
+        }
+        xSemaphoreGive(nowStepMutex);
+      }
+      xSemaphoreGive(goalStepMutex);
+    }
+    Serial.print("speed:");
+    Serial.println(localSpeed);
+    Serial.print("goalStep:");
+    Serial.println(localGoalStep);
+    Serial.print("nowStep:");
+    Serial.println(localNowStep);
+    delay(500);
   }
 }
 
@@ -121,13 +133,16 @@ void stepperTask(void* pvParameters) {
       //1ステップあたりの待機時間を算出[μs]
       delayMicroSpeed = ((60 * pow(10, 6)) / localSpeed) / (360.0 / STEP);
     }
+    bool negative = false;
     while(localGoalStep != localNowStep){
-      if(whenReset(&localNowStep, &localGoalStep) == true){
+      if(whenReset(&localNowStep, &localGoalStep, negative) == true){
         startStepTime = micros();
         if((localGoalStep - localNowStep) > 0){
           localNowStep++;
+          negative = false;
         }else{
           localNowStep--;
+          negative = true;
         }
         // Serial.print("localNowStep:");
         // Serial.println(localNowStep);
@@ -140,7 +155,7 @@ void stepperTask(void* pvParameters) {
         // Serial.print(pulseUnipolar[abs(localNowStep) % 8][1]);
         // Serial.print(pulseUnipolar[abs(localNowStep) % 8][2]);
         // Serial.println(pulseUnipolar[abs(localNowStep) % 8][3]);
-        if(whenReset(&localNowStep, &localGoalStep) == true){
+        if(whenReset(&localNowStep, &localGoalStep, negative) == true){
           bool changedNowStep = false;
           while(changedNowStep == false && (micros() - startStepTime) < delayMicroSpeed){
             if(xSemaphoreTake(nowStepMutex, 10) == pdTRUE){
@@ -169,8 +184,9 @@ void stepperTask(void* pvParameters) {
       xSemaphoreGive(goalStepMutex);
     }
     longWriteEEPROM(localNowStep, NOWSTEP_ADDRESS);
+    longWriteEEPROM(localGoalStep, GOALSTEP_ADDRESS);
     EEPROM.commit();
-    delay(100);
+    delay(200);
   }
 }
 
@@ -193,8 +209,8 @@ void setup(){
   xSemaphoreGive(goalStepMutex);
   xSemaphoreGive(nowStepMutex);
   //タスク生成
-  xTaskCreate(sendReceiveInfoTask, "sendReceiveinfo Task", 256, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
-  xTaskCreate(isResetTask, "isReset", 256, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
+  xTaskCreate(sendReceiveInfoTask, "sendReceiveinfo Task", 512, NULL, tskIDLE_PRIORITY + 3, &Handle_sendReceiveinfo); 
+  xTaskCreate(isResetTask, "isReset", 512, NULL, tskIDLE_PRIORITY + 2, &Handle_isReset);
   xTaskCreate(stepperTask, "stepper", 512, NULL, tskIDLE_PRIORITY + 1, &Handle_stepper);
   //タスク実行
   vTaskStartScheduler();
@@ -239,14 +255,16 @@ void request(){
 }
 
 //リセット検出時の処理
-bool whenReset(long* pointNowStep, long* pointGoalStep){
+bool whenReset(long* pointNowStep, long* pointGoalStep, bool enable){
   bool localReset;
   if(xSemaphoreTake(resetMutex, portMAX_DELAY) == pdTRUE){
     localReset = reset;
     xSemaphoreGive(resetMutex);
   }
+  if(enable == false){
+    return true;
+  }
   if(localReset == false){
-    //Serial.println(*pointNowStep);
     if(*pointNowStep <= 0){
       *pointNowStep = 8;
     }

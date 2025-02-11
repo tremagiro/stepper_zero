@@ -139,8 +139,35 @@
         <mxCell id="b_MWcEdPJur63cEtN1cg-2" value="保存していた値を各変数に代入" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="-717.16" y="130" width="177.05" height="30" as="geometry" />
         </mxCell>
+        <mxCell id="b_MWcEdPJur63cEtN1cg-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_MWcEdPJur63cEtN1cg-4" target="b_MWcEdPJur63cEtN1cg-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
         <mxCell id="b_MWcEdPJur63cEtN1cg-4" value="ミューテックスの初期化" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="-704.32" y="190" width="151.37" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_MWcEdPJur63cEtN1cg-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_MWcEdPJur63cEtN1cg-6" target="b_MWcEdPJur63cEtN1cg-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_MWcEdPJur63cEtN1cg-6" value="タスクの生成" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-704.32" y="250" width="151.37" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_MWcEdPJur63cEtN1cg-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_MWcEdPJur63cEtN1cg-8" target="b_MWcEdPJur63cEtN1cg-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_MWcEdPJur63cEtN1cg-8" value="タスクの生成" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-704.32" y="310" width="151.37" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_MWcEdPJur63cEtN1cg-10" value="" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-658.64" y="370" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b_MWcEdPJur63cEtN1cg-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_MWcEdPJur63cEtN1cg-10" target="b_MWcEdPJur63cEtN1cg-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-629" y="450" />
+              <mxPoint x="-710" y="450" />
+              <mxPoint x="-710" y="390" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
