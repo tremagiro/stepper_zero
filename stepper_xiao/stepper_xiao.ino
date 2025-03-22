@@ -21,7 +21,8 @@ long longReadEEPROM(int startAddress);
 #define NOWSTEP_ADDRESS (GOALSTEP_ADDRESS + sizeof(long)) + 1
 
 //ステッピングモーターの設定
-const float STEP = 1.5; //1ステップ=3°(SPG27-1101・SPG27-1601)
+const float STEP = 1.5; //1ステップ=3°(SPG27-1101)
+//1ステップ＝(・SPG27-1601)
 
 TaskHandle_t Handle_sendReceiveinfo;
 TaskHandle_t Handle_isReset;
