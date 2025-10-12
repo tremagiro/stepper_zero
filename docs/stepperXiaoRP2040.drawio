@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2" pages="2">
   <diagram id="pRjRfNw7DqIokXLTyjCe" name="フローチャート(基本動作)">
-    <mxGraphModel dx="1627" dy="1163" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="559" dy="324" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -16,7 +16,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="SdCTQH1-Yz6niW4H2kjW-3" value="I2C通信の信号受信確認" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
-          <mxGeometry x="202.5" y="180" width="145" height="30" as="geometry" />
+          <mxGeometry x="202.5" y="190" width="145" height="30" as="geometry" />
         </mxCell>
         <mxCell id="SdCTQH1-Yz6niW4H2kjW-8" value="信号あり" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="235" y="240" width="80" height="40" as="geometry" />
@@ -195,20 +195,20 @@
         </mxCell>
         <mxCell id="SdCTQH1-Yz6niW4H2kjW-51" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;" edge="1" source="SdCTQH1-Yz6niW4H2kjW-50" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="270" y="140" as="targetPoint" />
+            <mxPoint x="270" y="110" as="targetPoint" />
             <Array as="points">
               <mxPoint x="275" y="1670" />
               <mxPoint x="70" y="1670" />
-              <mxPoint x="70" y="140" />
+              <mxPoint x="70" y="110" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="SdCTQH1-Yz6niW4H2kjW-52" value="初期化" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
           <mxGeometry x="215" y="70" width="120" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="SdCTQH1-Yz6niW4H2kjW-53" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="SdCTQH1-Yz6niW4H2kjW-52" parent="1" target="SdCTQH1-Yz6niW4H2kjW-3">
+        <mxCell id="SdCTQH1-Yz6niW4H2kjW-53" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="SdCTQH1-Yz6niW4H2kjW-52" parent="1" target="X1tnubktKfzwRygX73aA-1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="421" y="120" as="targetPoint" />
+            <mxPoint x="300" y="140" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="SdCTQH1-Yz6niW4H2kjW-55" value="回転を経て&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;目標値と現在値&lt;/span&gt;&lt;div&gt;の差を無くしたか&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
@@ -216,11 +216,11 @@
         </mxCell>
         <mxCell id="SdCTQH1-Yz6niW4H2kjW-56" value="no" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" source="SdCTQH1-Yz6niW4H2kjW-55" parent="1">
           <mxGeometry x="-1" relative="1" as="geometry">
-            <mxPoint x="280" y="140" as="targetPoint" />
+            <mxPoint x="280" y="110" as="targetPoint" />
             <mxPoint x="851.5384615384615" y="1000" as="sourcePoint" />
             <Array as="points">
               <mxPoint x="1010" y="1110" />
-              <mxPoint x="1010" y="140" />
+              <mxPoint x="1010" y="110" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -234,11 +234,11 @@
         </mxCell>
         <mxCell id="SdCTQH1-Yz6niW4H2kjW-59" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;" edge="1" source="SdCTQH1-Yz6niW4H2kjW-58" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="280" y="140" as="targetPoint" />
+            <mxPoint x="280" y="110" as="targetPoint" />
             <Array as="points">
               <mxPoint x="710" y="1290" />
               <mxPoint x="1010" y="1290" />
-              <mxPoint x="1010" y="140" />
+              <mxPoint x="1010" y="110" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -273,7 +273,7 @@
         <mxCell id="56vn0nEzd2XgHxPNUUc2-4" value="目標値＝現在値＝０" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
           <mxGeometry x="535" y="680" width="120" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="56vn0nEzd2XgHxPNUUc2-5" value="現在値＞０&lt;div&gt;リミットスイッチがOFF&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <mxCell id="56vn0nEzd2XgHxPNUUc2-5" value="現在値＜＝０&lt;div&gt;リミットスイッチがOFF&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="670" y="665" width="240" height="60" as="geometry" />
         </mxCell>
         <mxCell id="56vn0nEzd2XgHxPNUUc2-6" value="no" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;" edge="1" source="56vn0nEzd2XgHxPNUUc2-5" parent="1">
@@ -300,6 +300,12 @@
               <mxPoint x="790" y="960" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="X1tnubktKfzwRygX73aA-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" edge="1" parent="1" source="X1tnubktKfzwRygX73aA-1" target="SdCTQH1-Yz6niW4H2kjW-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X1tnubktKfzwRygX73aA-1" value="リミットスイッチの状態をLEDで表す" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="202.5" y="140" width="145" height="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
