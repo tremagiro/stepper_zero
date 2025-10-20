@@ -34,12 +34,13 @@ void loop(){
   if(myStepper.updateStepper() == false){
     // ボタンの確認
     // 上ボタンが押されている
-    if(digitalRead(UP_SW) == HIGH){
+    Serial.printf("UP_SW : %d, DOWN_SW : %d\n", digitalRead(UP_SW), digitalRead(DOWN_SW));
+    if(digitalRead(UP_SW) == LOW){
       // 目標値＋＋
       myStepper.setStep(myStepper.getStep() + 1);
     }
     // 下ボタンが押されている
-    else if(digitalRead(DOWN_SW) == HIGH){
+    else if(digitalRead(DOWN_SW) == LOW){
       // 目標値--
       myStepper.setStep(myStepper.getStep() - 1);
     }
@@ -47,6 +48,8 @@ void loop(){
   // 目標値と現在の回転角度に差がある
   if(myStepper.getTmpStep() != myStepper.getStep()){
     // ステッピングモーター回転
+    Serial.printf("Goal Step : %d, Now Step : %d\n", myStepper.getStep(), myStepper.getTmpStep());
+    Serial.println("spin");
     writeStepper(&myStepper, &isBaseTime, &baseTime);
   }else{
     // 回転を経て目標値と現在値の差を無くしたか
@@ -62,6 +65,7 @@ void loop(){
       isBaseTime = false;
     }
   }
+  // Serial.printf("Goal Step : %d, Now Step : %d\n", myStepper.getStep(), myStepper.getTmpStep());
 }
 
 // ファイル初期設定
@@ -126,7 +130,7 @@ void writeStepper(AvatarTranstexhterStepperSlave* info, bool* isBaseTimeFlug, un
   else if(info->getStep() < info->getTmpStep()){
     info->setTmpStep(info->getTmpStep() - 1);
     // リミットスイッチがON
-    if(digitalRead(LIMIT_SW) == HIGH){
+    if(digitalRead(LIMIT_SW) == LOW){
       // 目標値＝現在値＝0
       info->setStep(0);
       info->setTmpStep(0);
@@ -148,7 +152,7 @@ void writeStepper(AvatarTranstexhterStepperSlave* info, bool* isBaseTimeFlug, un
   // 回転速度に則した待機時間分待った
   int delayMicroSpeed = ((60 * pow(10, 6)) / info->getSpeed()) / (360.0 / STEP);
   while((micros() - *saveBaseTime) < delayMicroSpeed){
-    Serial.println("waiting delayMicroSpeed");
+    // Serial.println("waiting delayMicroSpeed");
     delay(1);
   }
   // 基準時間を取得する
