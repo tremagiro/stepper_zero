@@ -4,6 +4,9 @@
 void setup(){
   // シリアル通信の速度設定
   Serial.begin(115200);
+  while(!Serial){
+    delay(10);
+  }
   // インスタンスの初期化
   Wire.setSDA(SDA_PIN);
   Wire.setSCL(SCL_PIN);
@@ -34,7 +37,6 @@ void loop(){
   if(myStepper.updateStepper() == false){
     // ボタンの確認
     // 上ボタンが押されている
-    Serial.printf("UP_SW : %d, DOWN_SW : %d\n", digitalRead(UP_SW), digitalRead(DOWN_SW));
     if(digitalRead(UP_SW) == LOW){
       // 目標値＋＋
       myStepper.setStep(myStepper.getStep() + 1);
@@ -44,12 +46,14 @@ void loop(){
       // 目標値--
       myStepper.setStep(myStepper.getStep() - 1);
     }
+  }else{
+    Serial.printf("Goal Step : %d, Now Step : %d\n", myStepper.getStep(), myStepper.getTmpStep());
   }
   // 目標値と現在の回転角度に差がある
   if(myStepper.getTmpStep() != myStepper.getStep()){
     // ステッピングモーター回転
-    Serial.printf("Goal Step : %d, Now Step : %d\n", myStepper.getStep(), myStepper.getTmpStep());
-    Serial.println("spin");
+    // Serial.printf("Goal Step : %d, Now Step : %d\n", myStepper.getStep(), myStepper.getTmpStep());
+    // Serial.println("spin");
     writeStepper(&myStepper, &isBaseTime, &baseTime);
   }else{
     // 回転を経て目標値と現在値の差を無くしたか
@@ -74,7 +78,7 @@ void initInfoSetting(AvatarTranstexhterStepperSlave* info){
   int infoStep  = 0;
 
   // 初期値
-  static int defaultSpeed = 150;
+  static int defaultSpeed = 230;
   static int defaultStep  = 0;
 
   JsonDocument infoJson;
@@ -106,6 +110,7 @@ void initInfoSetting(AvatarTranstexhterStepperSlave* info){
   info->setStep(infoStep);
   info->setTmpSpeed(infoSpeed);
   info->setTmpStep(infoStep);
+  Serial.printf("Read file, initSpeed:%d, initStep:%d\n",info->getTmpSpeed(), info->getTmpStep());
 }
 
 // ステッピングモーター回転
@@ -162,10 +167,16 @@ void writeStepper(AvatarTranstexhterStepperSlave* info, bool* isBaseTimeFlug, un
 
 // 内部ファイルに現在値を書き込み
 void updateInfoSetting(AvatarTranstexhterStepperSlave* info){
+  Serial.println("save file");
   JsonDocument infoJson;
   infoJson["speed"] = info->getSpeed();
   infoJson["step"]  = info->getStep();
+  LittleFS.remove(saveStatusFileName);
   File f = LittleFS.open(saveStatusFileName, "w");
   serializeJson(infoJson, f);
+  serializeJson(infoJson, Serial);
+  Serial.println("");
   f.close();
+  delay(10);
+  initInfoSetting(info);
 }

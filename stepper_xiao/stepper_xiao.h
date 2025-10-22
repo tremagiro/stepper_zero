@@ -18,7 +18,7 @@
 //ステッピングモーターの設定
 const float STEP = 1.5; //1ステップ=3°(SPG27-1101)
 // 状態保持ファイル名
-const char saveStatusFileName[] = "saveStepperInfo.json";
+const char saveStatusFileName[] = "/saveStepperInfo.json";
 // ステッピングモーターモジュールスレーブインスタンス
 AvatarTranstexhterStepperSlave myStepper = AvatarTranstexhterStepperSlave(&Wire, 115200);
 
