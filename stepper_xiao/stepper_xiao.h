@@ -1,7 +1,6 @@
-#include <ArduinoJson.h>
-#include <ArduinoJson.hpp>
+#include <FlashAsEEPROM.h>
+#include <FlashStorage.h>
 #include <AvatarTranstexhter_wire_core.h>
-#include <LittleFS.h>
 
 // ステッピングモーター制御ピン
 #define STEPPER_X D0
@@ -17,13 +16,14 @@
 #define UP_SW D9
 //ステッピングモーターの設定
 const float STEP = 1.5; //1ステップ=3°(SPG27-1101)
-// 状態保持ファイル名
-const char saveStatusFileName[] = "/saveStepperInfo.json";
+// データの保存アドレス
+#define SPEED_ADDRESS 0
+#define STEP_ADDRESS 4
 // ステッピングモーターモジュールスレーブインスタンス
 AvatarTranstexhterStepperSlave myStepper = AvatarTranstexhterStepperSlave(&Wire, 115200);
 
 // ファイル初期設定
-void initInfoSetting(AvatarTranstexhterStepperSlave* info);
+void readInfoSetting(AvatarTranstexhterStepperSlave* info);
 // ステッピングモーター回転
 void writeStepper(AvatarTranstexhterStepperSlave* info, bool* isBaseTimeFlug, unsigned long* saveBaseTime);
 // 内部ファイルに現在値を書き込み

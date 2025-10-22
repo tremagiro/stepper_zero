@@ -8,12 +8,9 @@ void setup(){
     delay(10);
   }
   // インスタンスの初期化
-  Wire.setSDA(SDA_PIN);
-  Wire.setSCL(SCL_PIN);
   myStepper.init();
   // ファイル設定
-  LittleFS.begin();
-  initInfoSetting(&myStepper);
+  readInfoSetting(&myStepper);
   // ピン初期化
   pinMode(LIMIT_SW, INPUT_PULLUP);
   pinMode(LED_BUILTIN, OUTPUT);
@@ -72,45 +69,29 @@ void loop(){
   // Serial.printf("Goal Step : %d, Now Step : %d\n", myStepper.getStep(), myStepper.getTmpStep());
 }
 
-// ファイル初期設定
-void initInfoSetting(AvatarTranstexhterStepperSlave* info){
-  int infoSpeed = 0;
-  int infoStep  = 0;
-
+// ファイル読み込み設定
+void readInfoSetting(AvatarTranstexhterStepperSlave* info){
+  byte infoSpeed[sizeof(int)];
+  byte infoStep[sizeof(int)];
   // 初期値
-  static int defaultSpeed = 230;
-  static int defaultStep  = 0;
-
-  JsonDocument infoJson;
-  File f = LittleFS.open(saveStatusFileName, "r");
-  if (f) {
-    auto err = deserializeJson(infoJson, f);
-    f.close();
-
-    if (!err) {
-      infoSpeed = infoJson["speed"].is<int>() ? infoJson["speed"].as<int>() : defaultSpeed;
-      infoStep  = infoJson["step"].is<int>()  ? infoJson["step"].as<int>()  : defaultStep;
-    } else {
-      infoSpeed = defaultSpeed;
-      infoStep  = defaultStep;
+  int defaultSpeed = 230;
+  int defaultStep  = 0;
+  // 保存データがある場合
+  if(EEPROM.isValid() == true){
+    // 速度取得
+    for(int i = 0;i < sizeof(int); i++){
+      infoSpeed[i] = EEPROM.read(SPEED_ADDRESS + i);
     }
-
-  } else {
-    // ファイルがない場合 → 作成
-    infoSpeed = defaultSpeed;
-    infoStep  = defaultStep;
-    infoJson["speed"] = defaultSpeed;
-    infoJson["step"]  = defaultStep;
-    File nf = LittleFS.open(saveStatusFileName, "w");
-    serializeJson(infoJson, nf);
-    nf.close();
+    memcpy(&defaultSpeed, infoSpeed, sizeof(int));
+    // ステップ速度
+    for(int i = 0;i < sizeof(int); i++){
+      infoStep[i] = EEPROM.read(STEP_ADDRESS + i);
+    }
+    memcpy(&defaultStep, infoStep, sizeof(int));
   }
-  // インスタンスへコピー
-  info->setSpeed(infoSpeed);
-  info->setStep(infoStep);
-  info->setTmpSpeed(infoSpeed);
-  info->setTmpStep(infoStep);
-  Serial.printf("Read file, initSpeed:%d, initStep:%d\n",info->getTmpSpeed(), info->getTmpStep());
+  info->setSpeed(defaultSpeed);
+  info->setStep(defaultStep);
+  Serial.printf("Read EEPROM, speed : %d, step : %d\n", info->getSpeed(), info->getStep());
 }
 
 // ステッピングモーター回転
@@ -167,16 +148,20 @@ void writeStepper(AvatarTranstexhterStepperSlave* info, bool* isBaseTimeFlug, un
 
 // 内部ファイルに現在値を書き込み
 void updateInfoSetting(AvatarTranstexhterStepperSlave* info){
-  Serial.println("save file");
-  JsonDocument infoJson;
-  infoJson["speed"] = info->getSpeed();
-  infoJson["step"]  = info->getStep();
-  LittleFS.remove(saveStatusFileName);
-  File f = LittleFS.open(saveStatusFileName, "w");
-  serializeJson(infoJson, f);
-  serializeJson(infoJson, Serial);
-  Serial.println("");
-  f.close();
-  delay(10);
-  initInfoSetting(info);
+  byte infoSpeed[sizeof(int)];
+  byte infoStep[sizeof(int)];
+  // 値保持
+  int getSpeed = info->getSpeed();
+  int getStep = info->getStep();
+  // 速度保存
+  memcpy(infoSpeed, &getSpeed, sizeof(int));
+  for(int i = 0;i < sizeof(int); i++){
+    EEPROM.write(SPEED_ADDRESS + i, infoSpeed[i]);
+  }
+  // ステップ保存
+  memcpy(infoStep, &getStep, sizeof(int));
+  for(int i = 0;i < sizeof(int); i++){
+    EEPROM.write(STEP_ADDRESS + i, infoStep[i]);
+  }
+  readInfoSetting(info);
 }

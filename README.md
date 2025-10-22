@@ -1,7 +1,7 @@
 # stepper_xiao
 ## ボード情報
-* 使用マイコンボード : Seeed XIAO RP2040
-* ボードマネージャー : arduino-pico(https://github.com/earlephilhower/arduino-pico)
+* 使用マイコンボード : Seeed XIAO SAMD21
+* ボードマネージャー : Seeed SAMD Boards
 ## 依存ライブラリ
 * AvatarTranstexhter_wire_core(https://gitlab.com/avatartranstechter/avatartranstexhter_wire_core)
 ## 動作フロー
