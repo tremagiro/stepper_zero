@@ -1,5 +1,7 @@
 #include "stepper_xiao.h"
 
+#define MAXIMUM 3000
+
 // 初期化
 void setup(){
   // シリアル通信の速度設定
@@ -8,6 +10,8 @@ void setup(){
   myStepper.init();
   // ファイル設定
   readInfoSetting(&myStepper);
+  myStepper.setTmpSpeed(myStepper.getSpeed());
+  myStepper.setTmpStep(myStepper.getStep());
   // ピン初期化
   pinMode(LIMIT_SW, INPUT_PULLUP);
   pinMode(LED_BUILTIN, OUTPUT);
@@ -82,7 +86,13 @@ void writeStepper(AvatarTranstexhterStepperSlave* info, bool* isBaseTimeFlug, un
   };
   // 右回転
   if(info->getStep() > info->getTmpStep()){
-    info->setTmpStep(info->getTmpStep() + 1);
+    // 最大値を超えていないか
+    if(info->getTmpStep() < MAXIMUM){
+      info->setTmpStep(info->getTmpStep() + 1);
+    }else{
+      // 最大値を目標値とする
+      info->setStep(MAXIMUM);
+    }
   }
   // 左回転
   else if(info->getStep() < info->getTmpStep()){
