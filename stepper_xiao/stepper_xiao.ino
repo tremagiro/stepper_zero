@@ -9,12 +9,12 @@ void setup(){
   // インスタンスの初期化
   myStepper.init();
   // ファイル設定
-  readInfoSetting(&myStepper);
+  // readInfoSetting(&myStepper);
   myStepper.setTmpSpeed(myStepper.getSpeed());
   myStepper.setTmpStep(myStepper.getStep());
   // ピン初期化
   pinMode(LIMIT_SW, INPUT_PULLUP);
-  pinMode(LED_BUILTIN, OUTPUT);
+  // pinMode(LED_BUILTIN, OUTPUT);
   pinMode(STEPPER_X, OUTPUT);
   pinMode(STEPPER__X, OUTPUT);
   pinMode(STEPPER_Y, OUTPUT);
@@ -30,7 +30,7 @@ void loop(){
   // 基準時間
   static unsigned long baseTime = 0;
   // リミットスイッチの状態をLEDで表す
-  digitalWrite(LED_BUILTIN, digitalRead(LIMIT_SW));
+  // digitalWrite(LED_BUILTIN, digitalRead(LIMIT_SW));
   // I2C通信の信号受信確認・目標値と回転速の更新
   if(myStepper.updateStepper() == false){
     // ボタンの確認
@@ -57,7 +57,7 @@ void loop(){
     // 回転を経て目標値と現在値の差を無くしたか
     if(isBaseTime == true){
       // 内部ファイルに現在値を書き込み
-      updateInfoSetting(&myStepper);
+      // updateInfoSetting(&myStepper);
       // ステッピングモーターの解放
       digitalWrite(STEPPER_X, LOW);
       digitalWrite(STEPPER_Y, LOW);
@@ -129,47 +129,47 @@ void writeStepper(AvatarTranstexhterStepperSlave* info, bool* isBaseTimeFlug, un
 }
 
 // ファイル読み込み設定
-void readInfoSetting(AvatarTranstexhterStepperSlave* info){
-  byte infoSpeed[sizeof(int)];
-  byte infoStep[sizeof(int)];
-  // 初期値
-  int defaultSpeed = 230;
-  int defaultStep  = 0;
-  // 保存データがある場合
-  if(EEPROM.isValid() == true){
-    // 速度取得
-    for(int i = 0;i < sizeof(int); i++){
-      infoSpeed[i] = EEPROM.read(SPEED_ADDRESS + i);
-    }
-    memcpy(&defaultSpeed, infoSpeed, sizeof(int));
-    // ステップ速度
-    for(int i = 0;i < sizeof(int); i++){
-      infoStep[i] = EEPROM.read(STEP_ADDRESS + i);
-    }
-    memcpy(&defaultStep, infoStep, sizeof(int));
-  }
-  info->setSpeed(defaultSpeed);
-  info->setStep(defaultStep);
-  Serial.printf("Read EEPROM, speed : %d, step : %d\n", info->getSpeed(), info->getStep());
-}
+// void readInfoSetting(AvatarTranstexhterStepperSlave* info){
+//   byte infoSpeed[sizeof(int)];
+//   byte infoStep[sizeof(int)];
+//   // 初期値
+//   int defaultSpeed = 230;
+//   int defaultStep  = 0;
+//   // 保存データがある場合
+//   if(EEPROM.isValid() == true){
+//     // 速度取得
+//     for(int i = 0;i < sizeof(int); i++){
+//       infoSpeed[i] = EEPROM.read(SPEED_ADDRESS + i);
+//     }
+//     memcpy(&defaultSpeed, infoSpeed, sizeof(int));
+//     // ステップ速度
+//     for(int i = 0;i < sizeof(int); i++){
+//       infoStep[i] = EEPROM.read(STEP_ADDRESS + i);
+//     }
+//     memcpy(&defaultStep, infoStep, sizeof(int));
+//   }
+//   info->setSpeed(defaultSpeed);
+//   info->setStep(defaultStep);
+//   Serial.printf("Read EEPROM, speed : %d, step : %d\n", info->getSpeed(), info->getStep());
+// }
 
-// 内部ファイルに現在値を書き込み
-void updateInfoSetting(AvatarTranstexhterStepperSlave* info){
-  byte infoSpeed[sizeof(int)];
-  byte infoStep[sizeof(int)];
-  // 値保持
-  int getSpeed = info->getSpeed();
-  int getStep = info->getStep();
-  // 速度保存
-  memcpy(infoSpeed, &getSpeed, sizeof(int));
-  for(int i = 0;i < sizeof(int); i++){
-    EEPROM.write(SPEED_ADDRESS + i, infoSpeed[i]);
-  }
-  // ステップ保存
-  memcpy(infoStep, &getStep, sizeof(int));
-  for(int i = 0;i < sizeof(int); i++){
-    EEPROM.write(STEP_ADDRESS + i, infoStep[i]);
-  }
-  EEPROM.commit();
-  readInfoSetting(info);
-}
+// // 内部ファイルに現在値を書き込み
+// void updateInfoSetting(AvatarTranstexhterStepperSlave* info){
+//   byte infoSpeed[sizeof(int)];
+//   byte infoStep[sizeof(int)];
+//   // 値保持
+//   int getSpeed = info->getSpeed();
+//   int getStep = info->getStep();
+//   // 速度保存
+//   memcpy(infoSpeed, &getSpeed, sizeof(int));
+//   for(int i = 0;i < sizeof(int); i++){
+//     EEPROM.write(SPEED_ADDRESS + i, infoSpeed[i]);
+//   }
+//   // ステップ保存
+//   memcpy(infoStep, &getStep, sizeof(int));
+//   for(int i = 0;i < sizeof(int); i++){
+//     EEPROM.write(STEP_ADDRESS + i, infoStep[i]);
+//   }
+//   EEPROM.commit();
+//   readInfoSetting(info);
+// }
