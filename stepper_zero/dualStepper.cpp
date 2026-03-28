@@ -1,4 +1,4 @@
-#include "stepper_zero.h"
+#include "dualStepper.h"
 
 // DualStepperのコンストラクタ
 DualStepper::DualStepper(AvatarTranstexhterStepperSlave* pStepSlave, StepperObj* pStepA, StepperObj* pStepB,int st, int max){
@@ -30,9 +30,10 @@ void DualStepper::writeStepper(){
     {0, 1, 0, 0},
     {1, 1, 0, 0}
   };
-  do{
-    // どのステッピングモーターを動作するか選択する
-    setDoStep(pStepperSlave->getMode(), doStepper);
+  isStepperA = false;
+  isStepperB = false;
+  while(setDoStep(pStepperSlave->getMode(), doStepper)){
+    Serial.printf("doStepper GoalStep : %d, TmpStep : %d\n", doStepper->getGoalStep(), doStepper->getTmpStep());
     // 右回転
     if(doStepper->getGoalStep() > doStepper->getTmpStep()){
       // 最大値を超えていないか
@@ -59,29 +60,12 @@ void DualStepper::writeStepper(){
     }
     doStepper->writeStepper(
       pulseUnipolar[abs(doStepper->getTmpStep()) % 8][0],
-      pulseUnipolar[abs(doStepper->getTmpStep()) % 8][1],
       pulseUnipolar[abs(doStepper->getTmpStep()) % 8][2],
+      pulseUnipolar[abs(doStepper->getTmpStep()) % 8][1],
       pulseUnipolar[abs(doStepper->getTmpStep()) % 8][3]
     );
-  }while(isDoStep(pStepperSlave->getMode()));
-  // フラグのリセット
-  isStepperA = false;
-  isStepperB = false;
-  // 以前の処理開始時間の取得なし
-  if(isBaseTimeFlug == false){
-    // 基準時間を取得する
-    saveBaseTime = micros();
+    // doseDoStep(pStepperSlave->getMode());
   }
-  // 回転速度に則した待機時間分待った
-  long delayMicroSpeed = ((60 * pow(10, 6)) / pStepperSlave->getSpeed()) / (360.0 / minimulStep);
-  while((micros() - saveBaseTime) < delayMicroSpeed){
-    // Serial.println("waiting delayMicroSpeed");
-    delay(1);
-  }
-  // 基準時間を取得する
-  saveBaseTime = micros();
-  Serial.printf("tmpStep : %d, speed : %d \n", doStepper->getTmpStep(), pStepperSlave->getSpeed());
-  isBaseTimeFlug = true;
 }
 // ステッピングモーターの出力ピンを解放する
 void DualStepper::stopStepper(){
@@ -110,6 +94,8 @@ void DualStepper::readInfo(){
     DeserializationError error = deserializeJson(doc, f);
     step = doc[STEP_KEY];
     speed = doc[SPEED_KEY];
+    step = INIT_STEP;
+    speed = INIT_SPEED;
   }else{
     step = INIT_STEP;
     speed = INIT_SPEED;
@@ -159,11 +145,20 @@ void DualStepper::setSpeed(int sp){
 int DualStepper::getSpeed(){
   return pStepperSlave->getSpeed();
 }
+// 回転角をセットする
 void DualStepper::setStep(int st){
+  // 値を範囲内で設定するように調整する
+  if(st > maximum){
+    st = maximum;
+  }else if(st < 0){
+    st = 0;
+  }
   mode_stepper mode = pStepperSlave->getMode();
   switch(mode){
     case DUAL:
       pStepperSlave->setStep(st);
+      pStepperA->setGoalStep(st);
+      pStepperB->setGoalStep(st);
     break;
     case A:
       pStepperA->setGoalStep(st);
@@ -202,7 +197,9 @@ bool DualStepper::diffStep(){
   mode_stepper mode = pStepperSlave->getMode();
   switch(mode){
     case DUAL:
-      if(pStepperSlave->getStep() != pStepperSlave->getTmpStep()){
+      if(pStepperSlave->getStep() != pStepperA->getTmpStep()){
+        return true;
+      }else if(pStepperSlave->getStep() != pStepperB->getTmpStep()){
         return true;
       }else{
         return false;
@@ -228,53 +225,64 @@ bool DualStepper::diffStep(){
 
 
 // 次に稼働するステッピングモーターを指定するメソッド
-void DualStepper::setDoStep(mode_stepper mode, StepperObj* obj){
+bool DualStepper::setDoStep(mode_stepper mode, StepperObj*& obj){
+  Serial.printf("mode : %d \n", mode);
   switch(mode){
     case DUAL:
+      if(isStepperA == false && isStepperB == false){
+        obj = pStepperA;
+        isStepperA = true;
+        return true;
+      }else if(isStepperB == false){
+        obj = pStepperB;
+        isStepperB = true;
+        return true;
+      }else{
+        return false;
+      }
+    break;
+    case A:
       if(isStepperA == false){
         obj = pStepperA;
         isStepperA = true;
-      }else{
-        obj = pStepperB;
-        isStepperB = true;
-      }
-    break;
-    case A:
-      obj = pStepperA;
-      isStepperA = true;
-    break;
-    case B:
-      obj = pStepperB;
-      isStepperB = true;
-    break;
-  }
-}
-// 設定した動作モードに対して全てのステッピングモーターが稼働し切ったか確認するメソッド
-bool DualStepper::isDoStep(mode_stepper mode){
-  switch(mode){
-    case DUAL:
-      if(isStepperA == false || isStepperB == false){
-        return false;
-      }else{
         return true;
-      }
-    break;
-    case A:
-      if(isStepperA == false){
-        return false;
       }else{
-        return true;
+        return false;
       }
     break;
     case B:
       if(isStepperB == false){
-        return false;
-      }else{
+        obj = pStepperB;
+        isStepperB = true;
         return true;
+      }else{
+        return false;
       }
     break;
   }
   return false;
+}
+// ステッピングモーターの動作フラグを変更する
+void DualStepper::doseDoStep(mode_stepper mode){
+  switch(mode){
+    case DUAL:
+      if(isStepperA == true && isStepperB == true){
+        isStepperA = false;
+      }else if(isStepperB == true){
+        isStepperB = false;
+      }
+      else{
+        isStepperA = false;
+        isStepperB = false;
+      }
+    break;
+    case A:
+      isStepperA = false;
+    break;
+    case B:
+      isStepperB = false;
+    break;
+  }
 }
 // 値を合わせる
 void DualStepper::matchValue(int st, int sp){

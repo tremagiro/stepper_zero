@@ -2,35 +2,14 @@
 #include <ArduinoJson.h>
 #include <ArduinoJson.hpp>
 #include <LittleFS.h>
+#include "StepperObj.h"
 
 // ステッピングモーター情報なし時のデフォルト設定値
 #define INIT_STEP 0
-#define INIT_SPEED 230
+#define INIT_SPEED 200
 // JSONファイルのキー
 const String STEP_KEY = "step";
 const String SPEED_KEY = "speed";
-
-class StepperObj{
-  private:
-    int stepper_a;
-    int stepper__a;
-    int stepper_b;
-    int stepper__b;
-    int limit_sw;
-    int tmpStep;
-    int goalStep;
-  public:
-    StepperObj(int a, int aa, int b, int bb, int sw);
-    void begin();
-    void writeStepper(int aOut, int aaOut, int bOut, int bbOut);
-    void stopStepper();
-    bool isLimitSW();
-    int getTmpStep();
-    int getGoalStep();
-    void setTmpStep(int step);
-    void setGoalStep(int step);
-    bool updateStepper();
-};
 
 class DualStepper{
   private:
@@ -47,8 +26,8 @@ class DualStepper{
     long saveBaseTime;
     int maximum;
     mode_stepper stepperMode;
-    void setDoStep(mode_stepper mode, StepperObj* obj);
-    bool isDoStep(mode_stepper mode);
+    bool setDoStep(mode_stepper mode, StepperObj*& obj);
+    void doseDoStep(mode_stepper mode);
     void matchValue(int st, int sp);
     void matchSpeed(int sp);
     void matchStep(int st);

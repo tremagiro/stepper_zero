@@ -1,4 +1,4 @@
-#include "stepper_zero.h"
+#include "StepperObj.h"
 
 // StepperObjのコンストラクタ
 StepperObj::StepperObj(int a, int aa, int b, int bb, int sw){
@@ -7,6 +7,7 @@ StepperObj::StepperObj(int a, int aa, int b, int bb, int sw){
   stepper_b = b;
   stepper__b = bb;
   limit_sw = sw;
+  Serial.printf("Set stepper obj, pinA : %d, pinAA : %d, pinB : %d, pinBB : %d, limit SW : %d\n", a, aa, b, bb, sw);
 }
 // 初期化
 void StepperObj::begin(){

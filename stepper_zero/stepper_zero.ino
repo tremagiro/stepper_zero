@@ -1,9 +1,12 @@
-#include "stepper_zero.h"
+#include "dualStepper.h"
 #include "config.h"
 #include <Adafruit_NeoPixel.h>
 
 // LED点灯用メソッド
 void updateLED(Adafruit_NeoPixel *pixel, AvatarTranstexhterStepperSlave *slave);
+
+// 回転方向を表す列挙体
+enum DIRECTION_ROTATION {FORWARD, REVERSE};
 
 // 初期化
 void setup(){
@@ -13,7 +16,12 @@ void setup(){
   StepperObj stepperB = StepperObj(STEPPER_X_B, STEPPER__X_B, STEPPER_Y_B, STEPPER__Y_B, LIMIT_SW_B);
   DualStepper dualStepper = DualStepper(&slave, &stepperA, &stepperB, STEP, MAXIMUM);
   Adafruit_NeoPixel pixels(1, RGBLED, NEO_GRB + NEO_KHZ800);
+  // ステッピングモーターが回転し切ったかどうかを判定する変数
   bool finishStep = false; 
+  // 処理開始時間の有無を判定する変数
+  bool isBaseTimeFlug = false;
+  // ステッピングモーターの待機時間を保持
+  long saveBaseTime = 0;
   // 初期化
   Serial.begin(115200);
   Wire.setSDA(SDA_PIN);
@@ -52,24 +60,31 @@ void setup(){
         }
         dualStepper.updateTarget();
       }
-    }
-    else{
+    }else{
       // Serial.printf("Mode : %d, Goal Step : %d\n", dualStepper.getMode(), dualStepper.getGoal());
     }
-    // 最終目標値と現在値に差分があればステッピングモーターを動かす
+    // 目標値と現在値に差がある
     if(dualStepper.diffStep() == true){
-      Serial.println(dualStepper.diffStep());
+      // 以前の処理開始時間の取得なし
+      if(isBaseTimeFlug == false){
+        // 基準時間を取得する
+        saveBaseTime = micros();
+      }
       // ステッピングモーターを回転
       dualStepper.writeStepper();
-      finishStep = true;
-    }
-    // ステッピングモーターを動かして位置を変えたか
-    else if(finishStep == true){
-      // 内部ファイルに現在値を書き込み
-      dualStepper.updateInfo();
-      // ステッピングモーターを解放
+      // 回転速度に則した待機時間分待機する
+      long delayMicroSpeed = ((60 * pow(10, 6)) / slave.getSpeed()) / (360.0 / STEP);
+      while((micros() - saveBaseTime) < delayMicroSpeed){
+        delay(1);
+      }
+      // 基準時間を取得する
+      saveBaseTime = micros();
+      isBaseTimeFlug = true;
+    }else{
+      // ステッピングモーターの出力を止める
       dualStepper.stopStepper();
-      finishStep = false;
+      // 基準時間取得フラグを解放する
+      isBaseTimeFlug = false;
     }
   }
 }
