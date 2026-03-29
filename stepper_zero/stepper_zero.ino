@@ -87,9 +87,11 @@ void setup(){
       // 基準時間を取得する
       saveBaseTime = micros();
       isBaseTimeFlug = true;
-    }else{
+    }else if(isBaseTimeFlug == true){
       // ステッピングモーターの出力を止める
       dualStepper.stopStepper();
+      // 現在値を保存する
+      dualStepper.writeInfo(slave.getStep(), slave.getSpeed());
       // 基準時間取得フラグを解放する
       isBaseTimeFlug = false;
     }

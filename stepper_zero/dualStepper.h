@@ -16,7 +16,7 @@ class DualStepper{
     AvatarTranstexhterStepperSlave* pStepperSlave;
     StepperObj* pStepperA;
     StepperObj* pStepperB;
-    const String saveFile = "stepperInfo.json";
+    const String saveFile = "/stepperInfo.json";
     int minimulStep;
     // int speed;
     bool isStepperA = false;
@@ -37,6 +37,7 @@ class DualStepper{
     void writeStepper();
     void stopStepper();
     void readInfo();
+    void writeInfo(int step, int speed);
     void updateInfo();
     void updateTarget();
     void setSpeed(int sp);

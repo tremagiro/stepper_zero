@@ -12,9 +12,12 @@ DualStepper::DualStepper(AvatarTranstexhterStepperSlave* pStepSlave, StepperObj*
 }
 // 初期化
 void DualStepper::begin(){
+  // ステッピングモーターインスタンスを初期化する
   pStepperSlave->init();
   pStepperA->begin();
   pStepperB->begin();
+  // ファイルシステムを使えるようにしておく
+  LittleFS.begin();
 }
 // ステッピングモーターを稼働させるメソッド
 void DualStepper::writeStepper(){
@@ -85,23 +88,41 @@ void DualStepper::stopStepper(){
 }
 // 以前設定した情報を読み込む
 void DualStepper::readInfo(){
-  LittleFS.begin();
   int step, speed;
   JsonDocument doc;
-  File f = LittleFS.open(saveFile, "r");
+  File f = LittleFS.open(saveFile.c_str(), "r");
   // ファイルがある場合
   if(f.isFile() == true){
     DeserializationError error = deserializeJson(doc, f);
     step = doc[STEP_KEY];
     speed = doc[SPEED_KEY];
-    step = INIT_STEP;
-    speed = INIT_SPEED;
+    f.close();
+    Serial.printf("%s open. (step : %d, speed : %d)\n", saveFile.c_str(), step, speed);
   }else{
+    Serial.printf("%s not open.\n", saveFile.c_str());
     step = INIT_STEP;
     speed = INIT_SPEED;
+    f.close();
+    writeInfo(step, speed);
   }
   // インスタンスに値を代入
-  matchValue(step, 230);
+  Serial.printf("Reade value. (step : %d, speed : %d)\n", step, speed);
+  matchValue(step, speed);
+}
+// 現在の情報を書き込む
+void DualStepper::writeInfo(int step, int speed){
+  // 変数を保持
+  JsonDocument doc;
+  doc[STEP_KEY] = step;
+  doc[SPEED_KEY] = speed;
+  // ドキュメントを開く
+  File f = LittleFS.open(saveFile.c_str(), "w");
+  if (!f) {
+    Serial.printf("%s open failed\n", saveFile.c_str());
+    return;
+  }
+  serializeJson(doc, f);
+  Serial.printf("%s saved. (step : %d, speed : %d)\n", saveFile.c_str(), step, speed);
   f.close();
 }
 // 現在のステッピとスピードをファイルに保存する
