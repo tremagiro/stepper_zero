@@ -90,8 +90,22 @@ void setup(){
     }else if(isBaseTimeFlug == true){
       // ステッピングモーターの出力を止める
       dualStepper.stopStepper();
-      // 現在値を保存する
-      dualStepper.writeInfo(slave.getStep(), slave.getSpeed());
+      switch(slave.getMode()){
+        case DUAL:
+          // 現在値を保存する
+          dualStepper.writeInfo(slave.getStep(), slave.getSpeed());
+          break;
+        case A:
+          // 全体の回転角に合わせる
+          stepperA.setGoalStep(slave.getStep());
+          stepperA.setTmpStep(slave.getStep());
+          break;
+        case B:
+          // 全体の回転角に合わせる
+          stepperB.setGoalStep(slave.getStep());
+          stepperB.setTmpStep(slave.getStep());
+          break;
+      }
       // 基準時間取得フラグを解放する
       isBaseTimeFlug = false;
     }

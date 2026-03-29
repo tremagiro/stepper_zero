@@ -67,7 +67,6 @@ void DualStepper::writeStepper(){
       pulseUnipolar[abs(doStepper->getTmpStep()) % 8][1],
       pulseUnipolar[abs(doStepper->getTmpStep()) % 8][3]
     );
-    // doseDoStep(pStepperSlave->getMode());
   }
 }
 // ステッピングモーターの出力ピンを解放する
@@ -282,28 +281,6 @@ bool DualStepper::setDoStep(mode_stepper mode, StepperObj*& obj){
     break;
   }
   return false;
-}
-// ステッピングモーターの動作フラグを変更する
-void DualStepper::doseDoStep(mode_stepper mode){
-  switch(mode){
-    case DUAL:
-      if(isStepperA == true && isStepperB == true){
-        isStepperA = false;
-      }else if(isStepperB == true){
-        isStepperB = false;
-      }
-      else{
-        isStepperA = false;
-        isStepperB = false;
-      }
-    break;
-    case A:
-      isStepperA = false;
-    break;
-    case B:
-      isStepperB = false;
-    break;
-  }
 }
 // 値を合わせる
 void DualStepper::matchValue(int st, int sp){

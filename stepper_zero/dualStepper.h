@@ -27,7 +27,6 @@ class DualStepper{
     int maximum;
     mode_stepper stepperMode;
     bool setDoStep(mode_stepper mode, StepperObj*& obj);
-    void doseDoStep(mode_stepper mode);
     void matchValue(int st, int sp);
     void matchSpeed(int sp);
     void matchStep(int st);
@@ -47,7 +46,5 @@ class DualStepper{
     bool updateStepper();
     mode_stepper getMode();
     bool diffStep();
-    // int getSpeed();
-    // void getspeed(int sp);
 };
 
