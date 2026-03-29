@@ -29,3 +29,5 @@ const float STEP = 1.5; //1ステップ=3°(SPG27-1101)
 #define STEP_ADDRESS 4
 // ステップ最大値
 #define MAXIMUM 3000
+// 切り替えスイッチの待機時間
+#define WAIT_SW 100

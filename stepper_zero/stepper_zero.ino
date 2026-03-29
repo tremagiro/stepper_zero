@@ -55,13 +55,20 @@ void setup(){
       }
       // モード切り替えボタンが押されている
       else if(digitalRead(MODE_SW) == LOW){
-        while(digitalRead(MODE_SW) == LOW){
-          delay(10);
+        delay(WAIT_SW);
+        // しばらくスイッチを押し続けているかつ回転していない時
+        if(digitalRead(MODE_SW) == LOW && dualStepper.diffStep() == false){
+          while(digitalRead(MODE_SW) == LOW){
+            delay(10);
+          }
+          // モード変更
+          dualStepper.updateTarget();
+          delay(WAIT_SW);
         }
-        dualStepper.updateTarget();
       }
     }else{
-      // Serial.printf("Mode : %d, Goal Step : %d\n", dualStepper.getMode(), dualStepper.getGoal());
+      // I2C経由で動作指示があった
+      // I2C経由の指示は割り込み処理で更新される
     }
     // 目標値と現在値に差がある
     if(dualStepper.diffStep() == true){

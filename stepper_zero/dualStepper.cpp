@@ -195,32 +195,32 @@ mode_stepper DualStepper::getMode(){
 // tmpと差分があるか確認する
 bool DualStepper::diffStep(){
   mode_stepper mode = pStepperSlave->getMode();
+  bool result = false;
   switch(mode){
     case DUAL:
       if(pStepperSlave->getStep() != pStepperA->getTmpStep()){
-        return true;
-      }else if(pStepperSlave->getStep() != pStepperB->getTmpStep()){
-        return true;
-      }else{
-        return false;
+        pStepperA->setGoalStep(pStepperSlave->getStep());
+        result = true;
+      }if(pStepperSlave->getStep() != pStepperB->getTmpStep()){
+        pStepperB->setGoalStep(pStepperSlave->getStep());
+        result = true;
       }
+      return result;
     break;
     case A:
       if(pStepperA->getGoalStep() != pStepperA->getTmpStep()){
-        return true;
-      }else{
-        return false;
+        // pStepperA->setGoalStep(pStepperSlave->getStep());
+        result = true;
       }
     break;
     case B:
       if(pStepperB->getGoalStep() != pStepperB->getTmpStep()){
-        return true;
-      }else{
-        return false;
+        // pStepperB->setGoalStep(pStepperSlave->getStep());
+        result = true;
       }
     break;
   }
-  return false;
+  return result;
 }
 
 
